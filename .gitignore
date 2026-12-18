@@ -1,5 +1,5 @@
 # Generated release notes output
-release-notes/
+/release-notes/
 
 # OS files
 .DS_Store

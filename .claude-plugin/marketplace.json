@@ -1,0 +1,14 @@
+{
+  "name": "claude-code-release-notes",
+  "description": "Generates multi-format release notes and a changelog from Git commit history.",
+  "owner": {
+    "name": "Jesús Pérez Paz"
+  },
+  "plugins": [
+    {
+      "name": "release-notes",
+      "source": "./",
+      "description": "Generates multi-format release notes and a changelog from Git commit history."
+    }
+  ]
+}

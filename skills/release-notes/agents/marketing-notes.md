@@ -1,10 +1,6 @@
----
-description: "[Internal] Marketing release notes agent (REL02) - use /release-notes instead"
-disable-model-invocation: true
-allowed-tools: Read, Glob, Grep, Bash(git:*)
----
-
 # Marketing Release Notes Agent (REL02)
+
+Read-only: use Read, Glob, Grep and read-only git commands only.
 
 Generate user-friendly release notes for app stores, product announcements, and end-user communication.
 
