@@ -1,0 +1,9 @@
+{
+  "name": "release-notes",
+  "version": "2.0.0",
+  "description": "Generates multi-format release notes (technical, marketing, internal, security) and a changelog from Git commit history.",
+  "author": { "name": "Jesús Pérez Paz" },
+  "license": "MIT",
+  "homepage": "https://github.com/tx2z/claude-code-release-notes",
+  "repository": "https://github.com/tx2z/claude-code-release-notes"
+}

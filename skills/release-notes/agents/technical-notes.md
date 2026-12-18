@@ -1,10 +1,6 @@
----
-description: "[Internal] Technical release notes agent (REL01) - use /release-notes instead"
-disable-model-invocation: true
-allowed-tools: Read, Glob, Grep, Bash(git:*)
----
-
 # Technical Release Notes Agent (REL01)
+
+Read-only: use Read, Glob, Grep and read-only git commands only.
 
 Generate developer-focused release notes for GitHub releases, technical documentation, and developer communication.
 

@@ -1,10 +1,6 @@
----
-description: "[Internal] Security release notes agent (REL04) - use /release-notes instead"
-disable-model-invocation: true
-allowed-tools: Read, Glob, Grep, Bash(git:*), WebSearch
----
-
 # Security Release Notes Agent (REL04)
+
+Read-only: use Read, Glob, Grep, read-only git commands and WebSearch only.
 
 Generate security-focused release notes for vulnerability disclosures, security advisories, and compliance documentation.
 

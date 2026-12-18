@@ -1,10 +1,6 @@
----
-description: "[Internal] Changelog maintenance agent (REL05) - use /release-notes instead"
-disable-model-invocation: true
-allowed-tools: Read, Glob, Grep, Bash(git:*), Edit, Write
----
-
 # Changelog Maintenance Agent (REL05)
+
+Use Read, Glob, Grep, read-only git commands, Edit and Write only; never commit, tag, push or stage.
 
 Maintain a CHANGELOG.md file following the [Keep a Changelog](https://keepachangelog.com/) standard.
 
@@ -624,7 +620,7 @@ If commits can't be parsed:
 If changelog has uncommitted changes:
 - Warn user
 - Ask for confirmation before overwriting
-- Suggest committing first
+- Suggest the user saves or reviews those changes first
 
 ---
 

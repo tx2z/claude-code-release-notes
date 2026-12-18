@@ -1,6 +1,6 @@
 # Claude Code Release Notes Generator
 
-A comprehensive multi-format release notes generation command for [Claude Code](https://claude.ai/claude-code) that analyzes Git commits and produces release notes for different audiences.
+A comprehensive multi-format release notes generation plugin for [Claude Code](https://claude.ai/claude-code) that analyzes Git commits and produces release notes for different audiences.
 
 ## Features
 
@@ -15,67 +15,36 @@ A comprehensive multi-format release notes generation command for [Claude Code](
 - [Claude Code CLI](https://claude.ai/claude-code) installed and configured
 - A Git repository with commit history
 
-## Installation
+## Install
 
-1. Clone or download this repository
-2. Copy the folders to your project's `.claude/` directory:
-
-```bash
-# From your project root
-cp -r path/to/claude-code-release-notes/commands .claude/
-cp -r path/to/claude-code-release-notes/release .claude/
-```
-
-Your project structure should look like:
-```
-your-project/
-├── .claude/
-│   ├── commands/
-│   │   └── release-notes.md
-│   └── release/
-│       ├── agents/
-│       │   ├── technical-notes.md
-│       │   ├── marketing-notes.md
-│       │   ├── internal-notes.md
-│       │   ├── security-notes.md
-│       │   └── changelog.md
-│       └── templates/
-│           ├── technical-release.template.md
-│           ├── marketing-release.template.md
-│           ├── internal-release.template.md
-│           └── CHANGELOG.template.md
-├── src/
-└── ...
-```
-
-3. (Optional) Add `release-notes/` to your `.gitignore`:
-
-```bash
-echo "release-notes/" >> .gitignore
-```
-
-## Optional: Optimize for Your Project
-
-After installation, you can optimize the release notes generator for your specific project. This produces more relevant release notes by understanding your commit conventions and release workflow.
-
-Run this prompt in Claude Code:
+### A. As a plugin
 
 ```
-I just installed the release-notes command in .claude/. Please:
-
-1. Analyze my repository to detect my commit conventions, versioning strategy, and release workflow
-2. Read the command files in .claude/commands/release-notes.md and .claude/release/agents/
-3. Optimize each release notes agent by:
-   - Adjusting commit pattern detection to match my commit message format
-   - Customizing the marketing template for my product type (SaaS, mobile app, library, etc.)
-   - Configuring internal notes format based on my team communication style
-   - Setting up changelog format to match my existing CHANGELOG.md if present
-4. Keep the agent structure, output formats, and Git analysis logic unchanged
-
-Show me what you'll change before applying.
+/plugin marketplace add tx2z/claude-code-release-notes
+/plugin install release-notes@claude-code-release-notes
 ```
+
+The skill is invoked as `/release-notes:release-notes`. It is also in the `tx2z/claude-code-commands` marketplace as `release-notes@claude-code-commands`.
+
+### B. Manual copy
+
+```
+git clone https://github.com/tx2z/claude-code-release-notes
+mkdir -p /path/to/project/.claude/skills
+cp -R claude-code-release-notes/skills/release-notes /path/to/project/.claude/skills/
+```
+
+The skill is then `/release-notes`. Optionally add `/release-notes/` to your `.gitignore`:
+
+```
+echo "/release-notes/" >> .gitignore
+```
+
+The skill never commits, tags or pushes; tagging and publishing are left to you.
 
 ## Usage
+
+Installed as a plugin, the command is `/release-notes:release-notes`; with the manual copy it is `/release-notes`. The examples below use the short form.
 
 In Claude Code, run the release notes command:
 
@@ -234,10 +203,10 @@ Automatically detects:
 
 ## Customization
 
-To adapt for your specific needs:
+To customise, use the manual copy and edit `.claude/skills/release-notes/...` in your project (a plugin install is overwritten on update).
 
-1. **Commit patterns** - Modify pattern recognition in agent files
-2. **Output format** - Edit templates in `release/templates/`
+1. **Commit patterns** - Modify pattern recognition in `skills/release-notes/agents/`
+2. **Output format** - Edit templates in `skills/release-notes/templates/`
 3. **Character limits** - Adjust limits in marketing agent
 4. **Categories** - Add/remove categories in changelog agent
 

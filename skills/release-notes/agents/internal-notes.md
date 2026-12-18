@@ -1,10 +1,6 @@
----
-description: "[Internal] Internal release notes agent (REL03) - use /release-notes instead"
-disable-model-invocation: true
-allowed-tools: Read, Glob, Grep, Bash(git:*)
----
-
 # Internal Release Notes Agent (REL03)
+
+Read-only: use Read, Glob, Grep and read-only git commands only.
 
 Generate internal release documentation for team communication, stakeholder updates, and operational readiness.
 

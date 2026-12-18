@@ -1,7 +1,9 @@
 ---
-description: Generate multi-format release notes from Git commit history (project)
-allowed-tools: Bash(git:*), Bash(ls:*), Bash(cat:*), Read, Glob, Grep, Edit, Write, Task, AskUserQuestion, WebSearch
+name: release-notes
+description: Generate multi-format release notes (technical, marketing, internal, security) from Git commit history
 argument-hint: "[mode: technical|marketing|internal|security|full] [--from=<tag/commit>] [--to=<tag/commit>] [--version=<semver>] [--date=<date>]"
+allowed-tools: Read Glob Grep Edit Write Agent AskUserQuestion WebSearch Bash(git log *) Bash(git tag -l *) Bash(git describe *) Bash(git rev-parse *) Bash(git rev-list *) Bash(git diff *) Bash(git remote get-url *) Bash(ls *) Bash(cat *) Bash(mkdir *)
+disable-model-invocation: true
 ---
 
 # Release Notes Generator
@@ -216,11 +218,11 @@ Use `AskUserQuestion` to get selection.
 
 ## Step 6: Run Appropriate Agents
 
-Based on selected mode, spawn Task agents.
+Based on selected mode, spawn `Agent` subagents. Tell each spawned agent to read its prompt file (path below) first, then pass it the inputs listed. Release notes are only written to files; never commit, tag, push or stage. Each agent also receives the path of its template in `${CLAUDE_SKILL_DIR}/templates/` (see Templates below).
 
 ### Technical Mode (REL01)
 
-Read: `.claude/release/agents/technical-notes.md`
+Prompt file: `${CLAUDE_SKILL_DIR}/agents/technical-notes.md`
 
 Provide to agent:
 - Parsed commit list
@@ -232,7 +234,7 @@ Provide to agent:
 
 ### Marketing Mode (REL02)
 
-Read: `.claude/release/agents/marketing-notes.md`
+Prompt file: `${CLAUDE_SKILL_DIR}/agents/marketing-notes.md`
 
 Provide to agent:
 - Feature commits (user-facing)
@@ -242,7 +244,7 @@ Provide to agent:
 
 ### Internal Mode (REL03)
 
-Read: `.claude/release/agents/internal-notes.md`
+Prompt file: `${CLAUDE_SKILL_DIR}/agents/internal-notes.md`
 
 Provide to agent:
 - All parsed commits
@@ -253,7 +255,7 @@ Provide to agent:
 
 ### Security Mode (REL04)
 
-Read: `.claude/release/agents/security-notes.md`
+Prompt file: `${CLAUDE_SKILL_DIR}/agents/security-notes.md`
 
 Provide to agent:
 - Security-related commits
@@ -292,9 +294,9 @@ Examples:
 
 ### 7.3 Changelog Update
 
-For changelog mode or full mode, update `CHANGELOG.md` in project root.
+For full mode, or when the user asks for it after generation (Step 8.2), update `CHANGELOG.md` in project root.
 
-Read: `.claude/release/agents/changelog.md`
+Prompt file: `${CLAUDE_SKILL_DIR}/agents/changelog.md`
 
 ---
 
@@ -393,7 +395,7 @@ Please specify --from with a commit SHA or branch name.
 
 ## Templates
 
-All output uses templates from `.claude/release/templates/`:
+All output uses templates from `${CLAUDE_SKILL_DIR}/templates/`:
 
 - `technical-release.template.md` - GitHub release format
 - `marketing-release.template.md` - App store format
